@@ -101,6 +101,15 @@
   .res dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin-top:10px;font-size:14px}
   .res dt{color:var(--muted)} .res dd{text-align:right;font-weight:700}
   .note{font-size:11.5px;color:#a79f8c;margin-top:8px;line-height:1.6}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;background:#f4efe3;border-radius:12px;padding:4px;margin-bottom:4px}
+  .tab{border:0;background:none;font:inherit;font-size:14px;font-weight:700;padding:9px 4px;border-radius:9px;color:var(--muted);cursor:pointer}
+  .tab.on{background:#fff;color:var(--red);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .calc .two{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+  .warn{display:none;margin-top:12px;padding:10px 12px;border-radius:10px;background:#fdecec;color:#a3161f;font-size:13px;line-height:1.6}
+  .warn.on{display:block}
+  #rSteps{margin-top:10px;padding-bottom:10px;border-bottom:1px dashed #e9d9a8}
+  #rSteps:empty{display:none}
+  body:not(.m-ya) .ya, body.m-ya .gen{display:none}
   .save{display:block;margin:20px 18px 0;padding:16px;border-radius:16px;width:calc(100% - 36px);
     background:var(--red);color:#fff;border:0;font-family:inherit;font-size:17px;font-weight:700;letter-spacing:.1em;cursor:pointer;
     box-shadow:0 8px 18px rgba(196,31,43,.28)}
@@ -161,25 +170,33 @@
   <section class="sec" id="calc">
     <h2>房貸試算</h2>
     <div class="calc">
+      <div class="tabs" role="tablist">
+        <button class="tab on" data-mode="ya">新青安（青安3.0）</button>
+        <button class="tab" data-mode="gen">一般房貸</button>
+      </div>
       <div class="two">
         <label class="fld"><span>房屋總價（萬）</span><input id="cPrice" type="number" inputmode="decimal" value="1000"></label>
         <label class="fld"><span>貸款成數（%）</span><input id="cRatio" type="number" inputmode="decimal" value="80"></label>
       </div>
+      <label class="fld ya"><span>申請身分（決定額度上限）</span>
+        <select id="cId"><option value="1000">一般：最高 1,000 萬</option><option value="1200">新婚（申請前 2 年內結婚）：最高 1,200 萬</option><option value="1500">育有未成年子女：最高 1,500 萬</option></select></label>
       <div class="two">
-        <label class="fld"><span>年利率（%）</span><input id="cRate" type="number" inputmode="decimal" step="0.01" value="2.2"></label>
-        <label class="fld"><span>貸款年限（年）</span><input id="cYears" type="number" inputmode="numeric" value="30"></label>
+        <label class="fld gen"><span>年利率（%）</span><input id="cRate" type="number" inputmode="decimal" step="0.01" value="2.2"></label>
+        <label class="fld"><span>貸款年限（年）</span><input id="cYears" type="number" inputmode="numeric" value="40"></label>
+        <label class="fld"><span>寬限期（年）</span>
+          <select id="cGrace"><option value="0">無</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
       </div>
-      <label class="fld"><span>寬限期（年，只繳利息）</span>
-        <select id="cGrace"><option value="0">無</option><option>1</option><option>2</option><option>3</option><option>5</option></select></label>
+      <div class="warn" id="cWarn"></div>
       <div class="res">
-        <div class="big">每月應繳（本息平均攤還）<b id="rMonthly">—</b></div>
+        <div class="big"><span id="rHeadL">每月應繳</span><b id="rMonthly">—</b></div>
+        <dl id="rSteps"></dl>
         <dl>
           <dt>貸款金額</dt><dd id="rLoan">—</dd>
           <dt>自備款</dt><dd id="rDown">—</dd>
-          <dt id="rGraceL">寬限期月繳</dt><dd id="rGrace">—</dd>
           <dt>總利息</dt><dd id="rInt">—</dd>
         </dl>
       </div>
+      <p class="note ya">青安3.0 利率為機動利率：前 3 年 1.775%，第 4 年起每年調升 0.125%，第 7 年起 2.275%（以郵局 2 年期定儲機動利率 1.72% 計，基準利率變動時會跟著調整）。申請條件：未滿 50 歲且年齡＋貸款年限不超過 80、本人年所得 200 萬以下、本人配偶及未成年子女名下無自有住宅、限貸一次；屏東縣房屋總價上限 2,000 萬。</p>
       <p class="note">試算僅供參考，實際利率、成數與核貸結果依銀行審核為準。想知道自己能貸多少，歡迎直接問我。</p>
     </div>
   </section>
@@ -308,21 +325,63 @@ $('shCall').onclick = ()=>{ location.href='tel:0919864767'; };
 /* ---------- 房貸試算 ---------- */
 const fmt = n => isFinite(n) ? Math.round(n).toLocaleString('zh-TW') + ' 元' : '—';
 const fmtW = n => isFinite(n) ? (Math.round(n*10)/10).toLocaleString('zh-TW') + ' 萬' : '—';
+const YA_RATES = [1.775,1.775,1.775,1.9,2.025,2.15,2.275];   // 第1~7年（第7年起固定）
+const YA_PRICE_CAP = 2000;                                    // 屏東縣（其他縣市）房屋總價上限（萬）
+let mode = 'ya';
+document.body.classList.add('m-ya');
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+  mode=b.dataset.mode;
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));
+  document.body.classList.toggle('m-ya',mode==='ya');
+  calc();
+});
+const pmt = (bal, r, n) => n<=0 ? NaN : (r>0 ? bal*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1) : bal/n);
+
+// 逐月模擬：利率變動或寬限期結束時，以剩餘本金、剩餘期數重算月付（銀行機動利率做法）
+function simulate(loan, years, grace, rateOfYear){
+  const N = years*12; let bal = loan, interest = 0, pay = 0, lastKey = '';
+  const segs = [];  // {from,to,pay,rate,io}
+  for(let m=0;m<N;m++){
+    const y = Math.floor(m/12), r = rateOfYear(y)/100/12, io = y < grace;
+    const key = r+'|'+io;
+    if(key!==lastKey){ pay = io ? bal*r : pmt(bal, r, N-m); lastKey = key; segs.push({from:y+1,to:y+1,pay,rate:rateOfYear(y),io}); }
+    else segs[segs.length-1].to = y+1;
+    const it = bal*r; interest += it; bal -= io ? 0 : (pay-it);
+  }
+  return {segs, interest};
+}
 function calc(){
-  const price = +$('cPrice').value || 0, ratio = (+$('cRatio').value||0)/100,
-        rate = (+$('cRate').value||0)/100/12, years = +$('cYears').value || 0, grace = +$('cGrace').value || 0;
-  const loanW = price*ratio, loan = loanW*10000, n = (years-grace)*12;
-  let pay = NaN;
-  if(n>0 && loan>0) pay = rate>0 ? loan*rate*Math.pow(1+rate,n)/(Math.pow(1+rate,n)-1) : loan/n;
-  const graceInt = loan*rate;
-  $('rMonthly').textContent = fmt(pay);
+  const price = +$('cPrice').value || 0, ratio = Math.min((+$('cRatio').value||0),100)/100;
+  let years = Math.max(1, Math.round(+$('cYears').value || 0)); const grace = Math.min(+$('cGrace').value||0, years-1);
+  const warn = [];
+  let loanW = price*ratio, rateOfYear;
+  if(mode==='ya'){
+    const cap = +$('cId').value;
+    if(ratio>0.8){ warn.push('青安最高核貸 8 成，已以 80% 計算。'); loanW = price*0.8; }
+    if(years>40){ warn.push('青安年限最長 40 年，已以 40 年計算。'); years = 40; }
+    if(loanW>cap){ warn.push(`超過額度上限 ${cap.toLocaleString()} 萬，超出部分需另貸一般房貸（此處只算青安額度）。`); loanW = cap; }
+    if(price>YA_PRICE_CAP) warn.push('屏東縣房屋總價上限 2,000 萬，此總價不符青安資格。');
+    rateOfYear = y => YA_RATES[Math.min(y,6)];
+  }else{
+    const r = +$('cRate').value || 0; rateOfYear = () => r;
+  }
+  $('cWarn').innerHTML = warn.join('<br>'); $('cWarn').classList.toggle('on', warn.length>0);
+  const loan = loanW*10000, {segs, interest} = simulate(loan, years, grace, rateOfYear);
+  const lab = s => s.from===s.to ? `第 ${s.from} 年` : (s.to===years && s.from>1 && mode==='ya' && !s.io ? `第 ${s.from} 年起` : `第 ${s.from}～${s.to} 年`);
+  if(segs.length<=1){
+    $('rHeadL').textContent = '每月應繳（本息平均攤還）';
+    $('rMonthly').textContent = fmt(segs[0]?.pay);
+    $('rSteps').innerHTML = '';
+  }else{
+    $('rHeadL').textContent = segs[0].io ? `前 ${segs[0].to} 年寬限期每月（只繳利息）` : `前 ${segs[0].to} 年每月應繳`;
+    $('rMonthly').textContent = fmt(segs[0].pay);
+    $('rSteps').innerHTML = segs.map(s=>`<dt>${lab(s)}・${s.rate}%${s.io?'・只繳息':''}</dt><dd>${fmt(s.pay)}</dd>`).join('');
+  }
   $('rLoan').textContent = fmtW(loanW);
   $('rDown').textContent = fmtW(price-loanW);
-  $('rGraceL').style.display = $('rGrace').style.display = grace ? '' : 'none';
-  $('rGrace').textContent = fmt(graceInt);
-  $('rInt').textContent = fmt(pay*n + graceInt*grace*12 - loan);
+  $('rInt').textContent = fmt(interest);
 }
-['cPrice','cRatio','cRate','cYears','cGrace'].forEach(id=>$(id).addEventListener('input',calc));
+['cPrice','cRatio','cRate','cYears','cGrace','cId'].forEach(id=>$(id).addEventListener('input',calc));
 calc();
 
 if (window.QRCode && location.protocol.startsWith('http')) {
