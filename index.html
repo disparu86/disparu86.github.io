@@ -100,6 +100,19 @@
   .ask .sell{background:var(--yellow);color:#2A2110}
   .ask .buy{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
 
+  /* 精選物件 */
+  .homes{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:20px 12px;margin-top:16px}
+  .home{display:flex;flex-direction:column;text-decoration:none;color:var(--ink)}
+  .home img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:6px;background:#EDEAE3}
+  .home .p{margin-top:8px;font-size:13px;color:var(--red);font-weight:700;line-height:1.2}
+  .home .p b{font-size:22px;font-weight:900;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+  .home .n{margin-top:4px;font-size:15px;font-weight:700;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .home .m{display:flex;flex-wrap:wrap;margin-top:6px;font-size:13px;color:var(--ink-2)}
+  .home .m span + span{margin-left:8px;padding-left:8px;border-left:1px solid #D9D3C5}
+  .home .l{margin-top:2px;font-size:13px;color:var(--ink-3)}
+  .home:active img{filter:brightness(.92)}
+  .more{display:flex;align-items:center;justify-content:center;gap:4px;min-height:48px;margin-top:20px;border:1.5px solid var(--ink);border-radius:10px;font-weight:700;text-decoration:none}
+  .more .chev{stroke:var(--ink)}
   /* 房貸試算 */
   .seg{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden;margin-top:14px}
   .seg button{border:0;background:var(--paper);min-height:44px;padding:8px 4px;font-size:14.5px;font-weight:700;cursor:pointer;color:var(--ink-2)}
@@ -196,6 +209,56 @@
     <button id="shareBtn" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v13"/></svg>分享名片</button>
   </div>
 
+  <section class="sec" id="homes">
+    <h2>精選物件</h2>
+    <p class="lede">屏東市區的透天、別墅與華廈，點照片看詳細資料。</p>
+    <ul class="homes">
+      <li><a class="home" href="https://www.rakuya.com.tw/sell_item/info?ehid=03859136479770b&amp;from=store" target="_blank" rel="noopener">
+        <img src="https://static.rakuya.com.tw/r2/n770/80/75/36479770_1_c.jpeg?1796725522" srcset="https://static.rakuya.com.tw/r2/n770/80/75/36479770_1_c.jpeg?1796725522 360w, https://static.rakuya.com.tw/r2/n770/80/75/36479770_1_b.jpeg?1796725522 1477w" sizes="(max-width:440px) 46vw, 200px" width="360" height="270" alt="崇蘭輕屋齡車墅外觀" loading="eager" referrerpolicy="no-referrer" decoding="async">
+        <span class="p"><b>1,080</b> 萬</span>
+        <span class="n">崇蘭輕屋齡車墅</span>
+        <span class="m"><span>別墅</span><span>4房</span><span>53.6坪</span></span>
+        <span class="l">屏東市古松西巷，屋齡22年</span>
+      </a></li>
+      <li><a class="home" href="https://www.rakuya.com.tw/sell_item/info?ehid=0da6b636429660a&amp;from=store" target="_blank" rel="noopener">
+        <img src="https://static.rakuya.com.tw/r2/n660/6b/9a/36429660_1_c.jpeg?1796106690" srcset="https://static.rakuya.com.tw/r2/n660/6b/9a/36429660_1_c.jpeg?1796106690 360w, https://static.rakuya.com.tw/r2/n660/6b/9a/36429660_1_b.jpeg?1796106690 1477w" sizes="(max-width:440px) 46vw, 200px" width="360" height="270" alt="崇蘭整新挑高車庫別墅 緊鄰勝利星村外觀" loading="eager" referrerpolicy="no-referrer" decoding="async">
+        <span class="p"><b>988</b> 萬</span>
+        <span class="n">崇蘭整新挑高車庫別墅 緊鄰勝利星村</span>
+        <span class="m"><span>透天厝</span><span>4房</span><span>35.54坪</span></span>
+        <span class="l">屏東市崇明一街，屋齡36.6年</span>
+      </a></li>
+      <li><a class="home" href="https://www.rakuya.com.tw/sell_item/info?ehid=02932e332465066&amp;from=store" target="_blank" rel="noopener">
+        <img src="https://static.rakuya.com.tw/r2/n506/97/e7/33246506_1_c.jpeg?1779177032" srcset="https://static.rakuya.com.tw/r2/n506/97/e7/33246506_1_c.jpeg?1779177032 360w, https://static.rakuya.com.tw/r2/n506/97/e7/33246506_1_b.jpeg?1779177032 1477w" sizes="(max-width:440px) 46vw, 200px" width="360" height="270" alt="崇蘭國小旁輕屋齡孝親車墅 社區寧靜外觀" loading="lazy" referrerpolicy="no-referrer" decoding="async">
+        <span class="p"><b>1,358</b> 萬</span>
+        <span class="n">崇蘭國小旁輕屋齡孝親車墅 社區寧靜</span>
+        <span class="m"><span>別墅</span><span>4房</span><span>51.28坪</span></span>
+        <span class="l">屏東市大同北路，屋齡15.1年</span>
+      </a></li>
+      <li><a class="home" href="https://www.rakuya.com.tw/sell_item/info?ehid=0b5e4036293817c&amp;from=store" target="_blank" rel="noopener">
+        <img src="https://static.rakuya.com.tw/r2/n817/13/41/36293817_1_c.jpeg?1795083521" srcset="https://static.rakuya.com.tw/r2/n817/13/41/36293817_1_c.jpeg?1795083521 360w, https://static.rakuya.com.tw/r2/n817/13/41/36293817_1_b.jpeg?1795083521 1477w" sizes="(max-width:440px) 46vw, 200px" width="360" height="270" alt="崇蘭靜巷透天美宅，正市區生活機能佳外觀" loading="lazy" referrerpolicy="no-referrer" decoding="async">
+        <span class="p"><b>980</b> 萬</span>
+        <span class="n">崇蘭靜巷透天美宅，正市區生活機能佳</span>
+        <span class="m"><span>透天厝</span><span>5房</span><span>52.13坪</span></span>
+        <span class="l">屏東市古松西巷，屋齡33.9年</span>
+      </a></li>
+      <li><a class="home" href="https://www.rakuya.com.tw/sell_item/info?ehid=07dad9363084114&amp;from=store" target="_blank" rel="noopener">
+        <img src="https://static.rakuya.com.tw/r1/n411/43/6a/36308411_1_c.jpeg?1795169602" srcset="https://static.rakuya.com.tw/r1/n411/43/6a/36308411_1_c.jpeg?1795169602 360w, https://static.rakuya.com.tw/r1/n411/43/6a/36308411_1_b.jpeg?1795169602 1477w" sizes="(max-width:440px) 46vw, 200px" width="360" height="270" alt="屏東高中學區，整新活巷 4 房透天外觀" loading="lazy" referrerpolicy="no-referrer" decoding="async">
+        <span class="p"><b>1,080</b> 萬</span>
+        <span class="n">屏東高中學區，整新活巷 4 房透天</span>
+        <span class="m"><span>透天厝</span><span>4房</span><span>26.32坪</span></span>
+        <span class="l">屏東市廣東路，屋齡42.2年</span>
+      </a></li>
+      <li><a class="home" href="https://community.rakuya.com.tw/28400/sell/info?ehid=0deaa936355058e&amp;from=store" target="_blank" rel="noopener">
+        <img src="https://static.rakuya.com.tw/r1/n058/ca/2a/36355058_1_c.jpeg?1795518063" srcset="https://static.rakuya.com.tw/r1/n058/ca/2a/36355058_1_c.jpeg?1795518063 360w, https://static.rakuya.com.tw/r1/n058/ca/2a/36355058_1_b.jpeg?1795518063 1477w" sizes="(max-width:440px) 46vw, 200px" width="360" height="270" alt="獨家專約，崇蘭特區獻府 3 房有車位外觀" loading="lazy" referrerpolicy="no-referrer" decoding="async">
+        <span class="p"><b>568</b> 萬</span>
+        <span class="n">獨家專約，崇蘭特區獻府 3 房有車位</span>
+        <span class="m"><span>華廈</span><span>3房</span><span>34.54坪</span></span>
+        <span class="l">屏東市博愛路，屋齡30.8年</span>
+      </a></li>
+    </ul>
+    <a class="more" href="https://vip.rakuya.com.tw/0919864767" target="_blank" rel="noopener">看全部物件<svg aria-hidden="true" class="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></a>
+    <p class="fine">資料更新於 2026 年 12 月 19 日，價格與是否仍在銷售以樂屋網頁面為準。</p>
+  </section>
   <section class="sec">
     <h2>想買或想賣，跟我說</h2>
     <p class="lede">填幾個欄位，我會用 LINE 回覆您。</p>
@@ -206,7 +269,7 @@
   </section>
 
   <section class="sec">
-    <h2>看我的物件</h2>
+    <h2>更多物件與動態</h2>
     <ul class="rows">
       <li><a class="row" href="https://vip.rakuya.com.tw/0919864767" target="_blank" rel="noopener"><span aria-hidden="true" class="mark" style="background:#FF7A00">樂</span><span class="t"><b>樂屋網店舖</b><span>出售與出租物件</span></span><svg aria-hidden="true" class="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></a></li>
       <li><a class="row" href="https://www.facebook.com/share/1EEiKQhw8r/" target="_blank" rel="noopener"><span aria-hidden="true" class="mark" style="background:#1877F2">f</span><span class="t"><b>Facebook</b><span>最新物件與帶看日常</span></span><svg aria-hidden="true" class="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></a></li>
