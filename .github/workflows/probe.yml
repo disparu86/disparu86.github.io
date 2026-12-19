@@ -1,0 +1,28 @@
+name: probe-rakuya
+on:
+  push:
+    paths: ['.github/workflows/probe.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch pages
+        run: |
+          mkdir -p probe
+          UA="Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
+          curl -sSL -A "$UA" -o probe/store.html -w "store %{http_code} %{size_download}\n" "https://vip.rakuya.com.tw/0919864767" || true
+          curl -sSL -A "$UA" -o probe/store_p2.html -w "p2 %{http_code} %{size_download}\n" "https://vip.rakuya.com.tw/0919864767?sort=11&page=2" || true
+          curl -sSL -A "$UA" -o probe/item.html -w "item %{http_code} %{size_download}\n" "https://www.rakuya.com.tw/sell_item/info?ehid=03859136479770b" || true
+          curl -sSL -A "$UA" -o probe/comm.html -w "comm %{http_code} %{size_download}\n" "https://community.rakuya.com.tw/28400/sell/info?ehid=0deaa936355058e" || true
+          ls -la probe
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add probe
+          git commit -m "probe: raw pages" || echo nothing
+          git push
