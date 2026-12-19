@@ -7,6 +7,13 @@
 <meta name="description" content="永義屏東崇蘭文傳加盟店 主任 謝皓元｜0919-864767">
 <meta property="og:title" content="謝皓元｜永義房屋 文傳團隊">
 <meta property="og:description" content="單月百萬經紀人・屏東房地產買賣，歡迎來電或加 LINE">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://disparu86.github.io/">
+<meta property="og:image" content="https://disparu86.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://disparu86.github.io/og.jpg">
 <meta name="theme-color" content="#f3b21b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
@@ -58,6 +65,42 @@
   .row .go{margin-left:auto;color:#c9c1ae;font-size:18px}
 
   .pf{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:900}
+
+  /* help cards */
+  .help{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 18px 0}
+  .hc{border:0;border-radius:18px;padding:16px 14px;text-align:left;font-family:inherit;cursor:pointer;color:#2b2414}
+  .hc b{display:block;font-size:17px;font-weight:900;letter-spacing:.05em}
+  .hc span{display:block;font-size:12.5px;margin-top:4px;opacity:.8}
+  .hc i{font-style:normal;font-size:24px;display:block;margin-bottom:6px}
+  .hc.sell{background:linear-gradient(135deg,#ffd25e,#f3b21b)}
+  .hc.buy{background:#fff3e0;border:1px solid #f6e2ad}
+  .hc:active{transform:scale(.98)}
+  /* bottom sheet */
+  .mask{position:fixed;inset:0;background:#0007;opacity:0;pointer-events:none;transition:.2s;z-index:20}
+  .mask.on{opacity:1;pointer-events:auto}
+  .sheet{position:fixed;left:50%;bottom:0;width:100%;max-width:430px;transform:translate(-50%,105%);transition:.25s;z-index:21;
+    background:#fff;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));max-height:88dvh;overflow:auto;visibility:hidden}
+  .sheet.on{transform:translate(-50%,0);visibility:visible}
+  .sheet h3{font-size:19px;font-weight:900;margin-bottom:4px}
+  .sheet p.sub{font-size:13px;color:var(--muted);margin-bottom:12px}
+  .fld{display:block;margin-top:10px}
+  .fld span{display:block;font-size:12.5px;color:var(--muted);margin-bottom:4px}
+  .fld input,.fld select,.fld textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid #e3dccb;border-radius:12px;background:#fffdf8;color:var(--ink)}
+  .fld textarea{min-height:64px;resize:vertical}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .sbtn{display:block;width:100%;margin-top:16px;padding:15px;border:0;border-radius:14px;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+  .sbtn.line{background:#06c755;color:#fff}
+  .sbtn.ghost{background:#f4efe3;color:var(--ink);margin-top:10px}
+  .hint{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;line-height:1.6}
+  /* calculator */
+  .calc{padding:4px 16px 16px}
+  .calc .fld input{background:#fff}
+  .res{margin-top:14px;border-radius:14px;background:#fff7e2;padding:14px}
+  .res .big{font-size:13px;color:#7a5a10}
+  .res .big b{display:block;font-size:30px;font-weight:900;color:var(--red);letter-spacing:.02em}
+  .res dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin-top:10px;font-size:14px}
+  .res dt{color:var(--muted)} .res dd{text-align:right;font-weight:700}
+  .note{font-size:11.5px;color:#a79f8c;margin-top:8px;line-height:1.6}
   .save{display:block;margin:20px 18px 0;padding:16px;border-radius:16px;width:calc(100% - 36px);
     background:var(--red);color:#fff;border:0;font-family:inherit;font-size:17px;font-weight:700;letter-spacing:.1em;cursor:pointer;
     box-shadow:0 8px 18px rgba(196,31,43,.28)}
@@ -104,11 +147,41 @@
     <button class="act" id="shareBtn"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg></span>分享名片</button>
   </nav>
 
+  <section class="help">
+    <button class="hc sell" data-open="sell"><i>🏠</i><b>我要賣屋</b><span>免費估價・委託銷售</span></button>
+    <button class="hc buy" data-open="buy"><i>🔑</i><b>我要買屋</b><span>說需求，幫你代尋</span></button>
+  </section>
+
   <section class="sec">
     <h2>看我的物件・追蹤我</h2>
     <a class="row" href="https://vip.rakuya.com.tw/0919864767" target="_blank" rel="noopener"><span class="pf" style="background:#ff7a00">樂</span><div><div class="k">樂屋網店舖</div><div class="v">出售・出租物件</div></div><span class="go">›</span></a>
     <a class="row" href="https://www.facebook.com/share/1EEiKQhw8r/" target="_blank" rel="noopener"><span class="pf" style="background:#1877f2">f</span><div><div class="k">Facebook</div><div class="v">追蹤我的最新物件</div></div><span class="go">›</span></a>
     <a class="row" href="https://www.instagram.com/ping_haoyuan/" target="_blank" rel="noopener"><span class="pf" style="background:linear-gradient(45deg,#f9a825,#e1306c 55%,#833ab4)">IG</span><div><div class="k">Instagram</div><div class="v">@ping_haoyuan</div></div><span class="go">›</span></a>
+  </section>
+  <section class="sec" id="calc">
+    <h2>房貸試算</h2>
+    <div class="calc">
+      <div class="two">
+        <label class="fld"><span>房屋總價（萬）</span><input id="cPrice" type="number" inputmode="decimal" value="1000"></label>
+        <label class="fld"><span>貸款成數（%）</span><input id="cRatio" type="number" inputmode="decimal" value="80"></label>
+      </div>
+      <div class="two">
+        <label class="fld"><span>年利率（%）</span><input id="cRate" type="number" inputmode="decimal" step="0.01" value="2.2"></label>
+        <label class="fld"><span>貸款年限（年）</span><input id="cYears" type="number" inputmode="numeric" value="30"></label>
+      </div>
+      <label class="fld"><span>寬限期（年，只繳利息）</span>
+        <select id="cGrace"><option value="0">無</option><option>1</option><option>2</option><option>3</option><option>5</option></select></label>
+      <div class="res">
+        <div class="big">每月應繳（本息平均攤還）<b id="rMonthly">—</b></div>
+        <dl>
+          <dt>貸款金額</dt><dd id="rLoan">—</dd>
+          <dt>自備款</dt><dd id="rDown">—</dd>
+          <dt id="rGraceL">寬限期月繳</dt><dd id="rGrace">—</dd>
+          <dt>總利息</dt><dd id="rInt">—</dd>
+        </dl>
+      </div>
+      <p class="note">試算僅供參考，實際利率、成數與核貸結果依銀行審核為準。想知道自己能貸多少，歡迎直接問我。</p>
+    </div>
   </section>
   <section class="sec">
     <h2>門市資訊</h2>
@@ -127,6 +200,15 @@
 
   <footer>經紀營業員證照字號 (106) 登字第 322415 號<br>永義房屋・文傳團隊</footer>
 </main>
+<div class="mask" id="mask"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true">
+  <h3 id="shTitle"></h3>
+  <p class="sub" id="shSub"></p>
+  <form id="shForm" onsubmit="return false"></form>
+  <button class="sbtn line" id="shSend">用 LINE 傳給皓元</button>
+  <button class="sbtn ghost" id="shCall">直接打電話 0919-864767</button>
+  <p class="hint">按下後會自動複製訊息並開啟 LINE，<br>加好友後在聊天室「貼上」送出即可。</p>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -165,6 +247,83 @@ $('saveBtn').onclick = () => {
   document.body.appendChild(a); a.click(); a.remove();
   toast('已下載聯絡人，點開即可存入');
 };
+
+/* ---------- 賣屋 / 買屋 ---------- */
+const LINE_URL = 'https://line.me/ti/p/zb1_opxEOj';
+const TYPES = ['透天厝','大樓／華廈','公寓','套房','土地／建地','農地','店面','其他'];
+const FORMS = {
+  sell: { title:'我要賣屋', sub:'填幾個欄位，我會盡快回覆估價與銷售建議（都可留空）。',
+    fields:[
+      ['name','怎麼稱呼您','text','例：王先生'],
+      ['addr','物件地址或社區','text','例：屏東市廣東路／獻府'],
+      ['type','物件類型','select'],
+      ['size','大約坪數','text','例：35 坪'],
+      ['price','心中理想價格','text','例：1,000 萬'],
+      ['note','其他想說的','textarea','例：想 3 個月內賣出、目前自住']
+    ],
+    head:'您好皓元，我想委託賣屋／估價：' },
+  buy: { title:'我要買屋', sub:'告訴我您的需求，我幫您找合適的物件（都可留空）。',
+    fields:[
+      ['name','怎麼稱呼您','text','例：林小姐'],
+      ['area','想找的區域','text','例：崇蘭、勝利星村附近'],
+      ['type','物件類型','select'],
+      ['budget','預算','text','例：800～1,200 萬'],
+      ['room','需要幾房／車位','text','例：3 房 + 平車'],
+      ['note','其他需求','textarea','例：近學區、要電梯']
+    ],
+    head:'您好皓元，我想買屋，需求如下：' }
+};
+let cur = null;
+function openSheet(k){
+  cur = k; const f = FORMS[k];
+  $('shTitle').textContent = f.title; $('shSub').textContent = f.sub;
+  $('shForm').innerHTML = f.fields.map(([id,label,type,ph])=>{
+    if(type==='select') return `<label class="fld"><span>${label}</span><select name="${id}"><option value="">請選擇</option>${TYPES.map(x=>`<option>${x}</option>`).join('')}</select></label>`;
+    if(type==='textarea') return `<label class="fld"><span>${label}</span><textarea name="${id}" placeholder="${ph}"></textarea></label>`;
+    return `<label class="fld"><span>${label}</span><input name="${id}" type="text" placeholder="${ph}"></label>`;
+  }).join('');
+  $('mask').classList.add('on'); $('sheet').classList.add('on');
+}
+function closeSheet(){ $('mask').classList.remove('on'); $('sheet').classList.remove('on'); }
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openSheet(b.dataset.open));
+$('mask').onclick = closeSheet;
+
+async function copyText(s){
+  try{ await navigator.clipboard.writeText(s); return true; }catch(e){
+    const ta=document.createElement('textarea'); ta.value=s; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select(); let ok=false; try{ok=document.execCommand('copy')}catch(_){}
+    ta.remove(); return ok;
+  }
+}
+$('shSend').onclick = async ()=>{
+  const f = FORMS[cur], fd = new FormData($('shForm'));
+  const lines = f.fields.map(([id,label])=>{ const v=(fd.get(id)||'').trim(); return v?`・${label.replace('怎麼稱呼您','稱呼')}：${v}`:null; }).filter(Boolean);
+  const msg = [f.head, ...lines, '（來自電子名片）'].join('\n');
+  const ok = await copyText(msg);
+  toast(ok ? '訊息已複製，開啟 LINE 後貼上送出' : '請開啟 LINE 後直接留言');
+  setTimeout(()=>{ location.href = LINE_URL; }, 900);
+};
+$('shCall').onclick = ()=>{ location.href='tel:0919864767'; };
+
+/* ---------- 房貸試算 ---------- */
+const fmt = n => isFinite(n) ? Math.round(n).toLocaleString('zh-TW') + ' 元' : '—';
+const fmtW = n => isFinite(n) ? (Math.round(n*10)/10).toLocaleString('zh-TW') + ' 萬' : '—';
+function calc(){
+  const price = +$('cPrice').value || 0, ratio = (+$('cRatio').value||0)/100,
+        rate = (+$('cRate').value||0)/100/12, years = +$('cYears').value || 0, grace = +$('cGrace').value || 0;
+  const loanW = price*ratio, loan = loanW*10000, n = (years-grace)*12;
+  let pay = NaN;
+  if(n>0 && loan>0) pay = rate>0 ? loan*rate*Math.pow(1+rate,n)/(Math.pow(1+rate,n)-1) : loan/n;
+  const graceInt = loan*rate;
+  $('rMonthly').textContent = fmt(pay);
+  $('rLoan').textContent = fmtW(loanW);
+  $('rDown').textContent = fmtW(price-loanW);
+  $('rGraceL').style.display = $('rGrace').style.display = grace ? '' : 'none';
+  $('rGrace').textContent = fmt(graceInt);
+  $('rInt').textContent = fmt(pay*n + graceInt*grace*12 - loan);
+}
+['cPrice','cRatio','cRate','cYears','cGrace'].forEach(id=>$(id).addEventListener('input',calc));
+calc();
 
 if (window.QRCode && location.protocol.startsWith('http')) {
   new QRCode($('qrbox'), {text:location.href, width:120, height:120, colorDark:'#2b2b2b', colorLight:'#ffffff', correctLevel:QRCode.CorrectLevel.M});
