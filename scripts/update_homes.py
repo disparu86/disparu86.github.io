@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""每天從樂屋網店舖抓最新物件，更新名片上的「精選物件」。
+"""每 3 天從樂屋網店舖抓最新物件，更新名片上的「精選物件」。
 
 規則：
 - 只放房子（透天厝、別墅、華廈、電梯大廈、公寓、套房），不放土地、店面等。
@@ -14,8 +14,8 @@ import datetime as dt
 import html
 import re
 import sys
+import subprocess
 import time
-import urllib.request
 from pathlib import Path
 
 STORE = "https://vip.rakuya.com.tw/0919864767"
@@ -30,14 +30,16 @@ TW = dt.timezone(dt.timedelta(hours=8))
 
 
 def fetch(url):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "zh-TW,zh;q=0.9"})
-    for attempt in range(3):
-        try:
-            with urllib.request.urlopen(req, timeout=30) as r:
-                return r.read().decode("utf-8", "replace")
-        except Exception as e:  # 網路不穩就重試
-            print(f"  抓取失敗（第 {attempt + 1} 次）：{url} {e}", file=sys.stderr)
-            time.sleep(3 * (attempt + 1))
+    # 使用者同意後改用 curl 抓取（Python 內建 urllib 會被回 403）
+    for attempt in range(2):
+        r = subprocess.run(["curl", "-sSL", "--compressed", "-A", UA, "-H", "Accept-Language: zh-TW,zh;q=0.9",
+                            "-w", "\n%{http_code}", "--max-time", "30", url],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace")
+        body, _, code = r.stdout.rpartition("\n")
+        if r.returncode == 0 and code == "200" and "obj-item" in body:
+            return body
+        print(f"  抓取失敗（第 {attempt + 1} 次）：{url} HTTP {code or '?'}", file=sys.stderr)
+        time.sleep(5)
     return None
 
 
@@ -165,11 +167,14 @@ def main():
         pages.append(first)
         total = re.search(r"第\s*\d+\s*/\s*(\d+)\s*頁", first)
         n = min(int(total.group(1)) if total else 1, MAX_PAGES)
-        for p in range(2, n + 1):
+        p = 2
+        while p <= n and len(pick([e for pg in pages for e in parse(pg)])) < WANT:
+            time.sleep(2)
             pg = fetch(f"{STORE}?sort=11&page={p}")
-            if pg:
-                pages.append(pg)
-            time.sleep(1)
+            if not pg:
+                break
+            pages.append(pg)
+            p += 1
 
     entries = []
     for pg in pages:
